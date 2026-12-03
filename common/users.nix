@@ -94,11 +94,9 @@
 
   environment.sessionVariables = {
     NIXOS_OZONE_WL = "1";
-    INPUT_METHOD = "fcitx";
-    QT_IM_MODULE = "fcitx";
-    # GTK_IM_MODULE = "fcitx";
-    "XMODIFIERS=@im" = "fcitx";
-    XIM_SERVERS = "fcitx";
+    # Qt 6.7+: try Wayland text-input-v3 first, fall back to the fcitx plugin.
+    # (XMODIFIERS is set by i18n.inputMethod; GTK uses text-input-v3 natively.)
+    QT_IM_MODULES = "wayland;fcitx";
     DOCKER_HOST = "unix:///run/user/1000/podman/podman.sock";
     DOCKER_SOCK = "/run/user/1000/podman/podman.sock";
     # vaapi

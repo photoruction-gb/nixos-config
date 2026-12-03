@@ -20,6 +20,9 @@
   i18n.inputMethod = {
     type = "fcitx5";
     enable = true;
+    # Use the native Wayland IM protocol under niri; stops the module from
+    # exporting GTK_IM_MODULE/QT_IM_MODULE, which fcitx5 warns about on Wayland.
+    fcitx5.waylandFrontend = true;
     fcitx5.addons = with pkgs; [
       fcitx5-mozc
     ];
