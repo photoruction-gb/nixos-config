@@ -15,7 +15,6 @@ in
     ./uhk.nix
     ./niri.nix
     ./noctalia.nix
-    ./hypridle.nix
     ./clamav.nix
   ];
 
@@ -52,7 +51,6 @@ in
     httpie
     httpie-desktop
     hurl
-    hyprlock
     inkscape
     jq
     lazydocker

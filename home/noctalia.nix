@@ -8,13 +8,50 @@ in {
   # written to an app-writable overrides sidecar at
   # ~/.local/state/noctalia/settings.toml, which always wins over this file
   # at runtime (see memory: noctalia_shell_settings_persistence). The
-  # bar/dock/lockscreen toggles below were synced from that sidecar
-  # (2026-08-19) to keep this file matching what's actually running.
+  # bar/dock toggles below were synced from that sidecar (2026-08-19) to keep
+  # this file matching what's actually running. The lockscreen/idle settings
+  # are authored here (2026-12-03, replacing hyprlock/hypridle); the sidecar
+  # still carries its own [lockscreen] enabled key, so if it drifts from this
+  # file, re-align it with `noctalia msg config-set lockscreen.enabled true`.
   programs.noctalia = {
     enable = true;
     settings = {
       dock.enabled = false;
-      lockscreen.enabled = false;
+      # Native lock screen (replaces hyprlock). Authenticates through the PAM
+      # "login" service. lock_before_suspend makes noctalia take a logind
+      # sleep-delay inhibitor and lock on PrepareForSleep (lid close,
+      # systemctl suspend), replacing hypridle's before_sleep_cmd.
+      # `loginctl lock-session` is also routed to this lock screen.
+      lockscreen = {
+        enabled = true;
+        lock_before_suspend = true;
+        transition = [ "honeycomb" ];
+        transition_duration = 700;
+      };
+      # Native idle service (replaces hypridle). Uses ext_idle_notifier_v1 and
+      # honours Wayland idle inhibitors plus org.freedesktop.ScreenSaver D-Bus
+      # inhibits (browser video playback). screen_off powers monitors back on
+      # by itself on activity, via niri's native output backend.
+      idle = {
+        behavior_order = [ "lock" "screen-off" "suspend" ];
+        behavior = {
+          lock = {
+            enabled = true;
+            timeout = 900;
+            action = "lock";
+          };
+          screen-off = {
+            enabled = true;
+            timeout = 1200;
+            action = "screen_off";
+          };
+          suspend = {
+            enabled = true;
+            timeout = 3600;
+            action = "lock_and_suspend";
+          };
+        };
+      };
       bar.main = {
         capsule = false;
         start = [ "sysmon" "workspaces" ];

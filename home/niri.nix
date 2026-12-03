@@ -173,8 +173,8 @@ in {
         action.spawn = ["fcitx5-remote" "-t"];
       };
       "Mod+Alt+L" = {
-        hotkey-overlay.title = "Lock the Screen: hyprlock";
-        action.spawn = ["hyprlock"];
+        hotkey-overlay.title = "Lock the Screen: noctalia";
+        action.spawn = ["noctalia" "msg" "session" "lock"];
       };
 
       # Volume/brightness keys.
