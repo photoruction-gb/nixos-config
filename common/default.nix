@@ -4,6 +4,7 @@
     ./networking.nix
     ./locale.nix
     ./desktop.nix
+    ./greeter.nix
     ./audio.nix
     ./security.nix
     ./virtualisation.nix
