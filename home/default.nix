@@ -103,7 +103,7 @@ in
     zip
     zsh-history-substring-search
   ] ++ [
-    (flakePkg "markdown-reader")
+    # (flakePkg "markdown-reader")
   ];
 
   # The state version is required and should stay at the version you
